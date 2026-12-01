@@ -1,0 +1,63 @@
+<article
+  class="task"
+  [class.completed-task]="task().completed"
+>
+
+  <div class="task-header">
+
+    <h3 [class.strikethrough]="task().completed">
+      {{ task().title }}
+    </h3>
+
+    <span
+      class="status"
+      [class.status-completed]="task().completed"
+    >
+      {{ task().completed
+        ? 'Completed'
+        : 'Pending' }}
+    </span>
+
+  </div>
+
+  @if (task().description) {
+    <p class="description">
+      {{ task().description }}
+    </p>
+  }
+
+  <p class="task-id">
+    Task ID: {{ task().id }}
+  </p>
+
+  <div class="task-actions">
+
+    <button
+      class="complete-btn"
+      [disabled]="busy()"
+      (click)="onToggle()"
+    >
+      {{ task().completed
+        ? 'Mark Pending'
+        : 'Mark Completed' }}
+    </button>
+
+    <button
+      class="edit-btn"
+      [disabled]="busy()"
+      (click)="onEdit()"
+    >
+      Edit
+    </button>
+
+    <button
+      class="delete-btn"
+      [disabled]="busy()"
+      (click)="onDelete()"
+    >
+      Delete
+    </button>
+
+  </div>
+
+</article>

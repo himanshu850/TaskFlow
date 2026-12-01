@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #00000006;
+}
+
+.stat-card span {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.stat-card h2 {
+  font-size: 32px;
+  margin: 12px 0 0;
+}
+
+.total-stat {
+  border-top: 4px solid #635bdb;
+  color: #635bdb;
+}
+
+.completed-stat {
+  border-top: 4px solid #16a34a;
+  color: #16a34a;
+}
+
+.pending-stat {
+  border-top: 4px solid #d97706;
+  color: #d97706;
+}
+
+.progress-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 25px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.progress-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #16a34a;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.progress-card p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-card span {
+    font-size: 12px;
+  }
+
+  .stat-card h2 {
+    font-size: 24px;
+  }
+}

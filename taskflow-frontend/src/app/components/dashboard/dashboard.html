@@ -1,0 +1,46 @@
+<section class="dashboard">
+
+  <div class="stat-card total-stat">
+    <span>Total Tasks</span>
+    <h2>{{ totalTasks() }}</h2>
+  </div>
+
+  <div class="stat-card completed-stat">
+    <span>Completed</span>
+    <h2>{{ completedTasks() }}</h2>
+  </div>
+
+  <div class="stat-card pending-stat">
+    <span>Pending</span>
+    <h2>{{ pendingTasks() }}</h2>
+  </div>
+
+</section>
+
+<section class="progress-card">
+
+  <div class="progress-heading">
+    <strong>Completion Progress</strong>
+    <strong>{{ completionPercentage() }}%</strong>
+  </div>
+
+  <div
+    class="progress-track"
+    role="progressbar"
+    aria-label="Task completion"
+    [attr.aria-valuenow]="completionPercentage()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+  >
+    <div
+      class="progress-fill"
+      [style.width.%]="completionPercentage()"
+    ></div>
+  </div>
+
+  <p>
+    {{ completedTasks() }} of
+    {{ totalTasks() }} tasks completed
+  </p>
+
+</section>

@@ -1,0 +1,66 @@
+<section class="form-container">
+
+  <h2>
+    {{ editingId() === null
+      ? 'Create a New Task'
+      : 'Edit Task' }}
+  </h2>
+
+  <form (ngSubmit)="onSubmit()">
+
+    <label for="title">Task Title</label>
+
+    <input
+      id="title"
+      type="text"
+      name="title"
+      [ngModel]="title()"
+      (ngModelChange)="title.set($event)"
+      placeholder="Enter task title"
+      maxlength="255"
+      required
+      [disabled]="busy()"
+    />
+
+    <label for="description">Description</label>
+
+    <textarea
+      id="description"
+      name="description"
+      [ngModel]="description()"
+      (ngModelChange)="description.set($event)"
+      placeholder="Enter task description"
+      maxlength="1000"
+      rows="3"
+      [disabled]="busy()"
+    ></textarea>
+
+    <div class="form-actions">
+
+      <button
+        type="submit"
+        [disabled]="!title().trim() || busy()"
+      >
+        {{ busy()
+          ? 'Please wait...'
+          : editingId() === null
+            ? '+ Add Task'
+            : 'Save Changes' }}
+      </button>
+
+      @if (editingId() !== null) {
+        <button
+          type="button"
+          class="cancel-btn"
+          [disabled]="busy()"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+      }
+
+    </div>
+
+  </form>
+
+</section>

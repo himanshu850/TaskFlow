@@ -1,0 +1,143 @@
+<header class="dashboard-header">
+
+  <div class="dashboard-logo">✓</div>
+
+  <div>
+    <h1>TaskFlow</h1>
+    <p>Personal productivity dashboard</p>
+  </div>
+
+</header>
+
+<!-- Dashboard Component -->
+
+<app-dashboard
+  [tasks]="tasks()"
+></app-dashboard>
+
+<!-- Error Message -->
+
+@if (errorMessage()) {
+  <p class="error-message" role="alert">
+    {{ errorMessage() }}
+  </p>
+}
+
+<!-- Task Form Component -->
+
+<app-task-form
+  [(title)]="title"
+  [(description)]="description"
+  [editingId]="editingId()"
+  [busy]="saving() || loading()"
+  (save)="saveTask()"
+  (cancelEdit)="resetForm()"
+></app-task-form>
+
+<!-- Task List -->
+
+<div class="section-header">
+
+  <h2>My Tasks</h2>
+
+  <button
+    class="refresh-btn"
+    [disabled]="loading() || saving()"
+    (click)="loadTasks()"
+  >
+    Refresh Tasks
+  </button>
+
+</div>
+
+<!-- Search -->
+
+<div class="search-container">
+
+  <input
+    type="text"
+    placeholder="Search tasks by title or description..."
+    aria-label="Search tasks"
+    [ngModel]="searchTerm()"
+    (ngModelChange)="searchTerm.set($event)"
+  />
+
+</div>
+
+<!-- Filters -->
+
+<div class="filter-buttons">
+
+  <button
+    [class.active-filter]="filter() === 'all'"
+    (click)="filter.set('all')"
+  >
+    All ({{ totalTasks() }})
+  </button>
+
+  <button
+    [class.active-filter]="filter() === 'completed'"
+    (click)="filter.set('completed')"
+  >
+    Completed ({{ completedTasks() }})
+  </button>
+
+  <button
+    [class.active-filter]="filter() === 'pending'"
+    (click)="filter.set('pending')"
+  >
+    Pending ({{ pendingTasks() }})
+  </button>
+
+  <button
+    class="clear-btn"
+    (click)="clearFilters()"
+  >
+    Clear
+  </button>
+
+</div>
+
+<p class="result-count">
+  Showing {{ filteredTasks().length }}
+  of {{ totalTasks() }} tasks
+</p>
+
+<!-- Reusable Task Cards -->
+
+@if (loading()) {
+
+  <p class="empty-state">Loading tasks...</p>
+
+} @else {
+
+  @for (task of filteredTasks(); track task.id) {
+
+    <app-task-card
+      [task]="task"
+      [busy]="saving()"
+      (edit)="editTask($event)"
+      (remove)="deleteTask($event)"
+      (toggle)="toggleTask($event)"
+    ></app-task-card>
+
+  } @empty {
+
+    <div class="empty-state">
+
+      <h3>No matching tasks</h3>
+      <p>Try changing your search or filters.</p>
+
+      <button (click)="clearFilters()">
+        Clear Filters
+      </button>
+
+    </div>
+
+  }
+
+}
+
+<footer>
+  TaskFlow · Angular + Spring Boot + MySQL
+</footer>
